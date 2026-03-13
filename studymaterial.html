@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISION_ | ECE Advanced Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hidden { display: none !important; }
+        .tab-content { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .login-bg { background: radial-gradient(circle at center, #111827 0%, #000000 100%); }
+    </style>
+</head>
+<body class="bg-gray-950 text-white font-sans overflow-hidden">
+
+    <div id="login-page" class="h-screen w-full flex items-center justify-center login-bg z-[100] relative">
+        <div class="bg-gray-900 p-10 rounded-3xl border border-gray-800 shadow-2xl w-full max-w-md">
+            <h1 class="text-4xl font-black text-blue-500 mb-2 tracking-tighter text-center italic">VISION_</h1>
+            <p class="text-gray-500 text-center mb-8 text-sm uppercase tracking-widest font-bold">Student Login</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-[10px] uppercase text-gray-400 font-bold mb-2 ml-1">Username</label>
+                    <input type="text" id="username" placeholder="Enter ID" class="w-full bg-black border border-gray-800 rounded-xl py-4 px-4 focus:border-blue-500 focus:outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase text-gray-400 font-bold mb-2 ml-1">Password</label>
+                    <input type="password" id="password" placeholder="••••" class="w-full bg-black border border-gray-800 rounded-xl py-4 px-4 focus:border-blue-500 focus:outline-none transition">
+                </div>
+                <p id="login-error" class="text-red-500 text-xs text-center hidden font-bold">Invalid Username or Password!</p>
+                <button onclick="handleLogin()" class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-black italic tracking-widest transition shadow-lg shadow-blue-900/40">ENTER PORTAL</button>
+            </div>
+            <p class="mt-8 text-center text-gray-600 text-[10px] uppercase">Authorized MVGR Access Only</p>
+        </div>
+    </div>
+
+    <div id="main-app" class="flex h-screen hidden">
+        <div class="w-64 bg-black p-6 flex flex-col border-r border-gray-800">
+            <h1 class="text-3xl font-black text-blue-500 mb-10 tracking-tighter cursor-pointer" onclick="showTab('dashboard')">VISION_</h1>
+            <nav class="space-y-4 flex-1">
+                <button onclick="showTab('dashboard')" class="w-full text-left py-2.5 px-4 hover:bg-gray-800 rounded-lg transition flex items-center font-bold"><i class="fas fa-th-large mr-3 text-blue-500"></i>Dashboard</button>
+                <button onclick="showTab('ece-materials')" class="w-full text-left py-2.5 px-4 hover:bg-gray-800 rounded-lg transition flex items-center font-bold"><i class="fas fa-folder-open mr-3 text-blue-500"></i>ECE Materials</button>
+                <button onclick="showTab('lab-records')" class="w-full text-left py-2.5 px-4 hover:bg-gray-800 rounded-lg transition flex items-center font-bold"><i class="fas fa-flask mr-3 text-blue-500"></i>Lab Records</button>
+            </nav>
+            <div class="mt-auto border-t border-gray-800 pt-4 text-center">
+                <p class="text-[10px] text-gray-600 font-bold italic tracking-tighter">VISION_ ENGINE v3.0</p>
+            </div>
+        </div>
+
+        <div class="flex-1 p-8 overflow-y-auto relative bg-gray-950">
+            
+            <div class="flex justify-end mb-8">
+                <div onclick="toggleProfile()" class="flex items-center gap-3 bg-gray-900 p-2 px-4 rounded-full border border-gray-800 cursor-pointer hover:border-blue-500 transition-all shadow-xl">
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-blue-400 uppercase tracking-widest">MVGR Student</p>
+                        <p class="text-xs font-black italic">ECE | 3rd Year</p>
+                    </div>
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-black border-2 border-blue-400/30 shadow-lg shadow-blue-900/50 text-white">V</div>
+                </div>
+            </div>
+
+            <div id="profile-modal" class="hidden absolute top-20 right-8 w-64 bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl z-50 p-6">
+                <h3 class="font-black text-center mb-1 text-blue-500">STUDENT PROFILE</h3>
+                <p class="text-[10px] text-center text-gray-500 mb-4 tracking-widest uppercase font-bold italic underline">ECE Department</p>
+                <div class="space-y-3 text-xs border-t border-gray-800 pt-4">
+                    <div class="flex justify-between"><span>Year:</span><span class="font-bold">3rd Year</span></div>
+                    <div class="flex justify-between"><span>Semester:</span><span class="font-bold text-blue-400">3-2 SEM</span></div>
+                    <div class="flex justify-between"><span>CGPA:</span><span class="font-bold text-green-400">8.4</span></div>
+                    <button onclick="logout()" class="w-full mt-4 bg-red-900/20 text-red-500 py-2 rounded-lg font-bold hover:bg-red-900/40 transition italic">LOGOUT SESSION</button>
+                </div>
+            </div>
+
+            <div id="dashboard" class="tab-content">
+                <h2 class="text-4xl font-black mb-8 italic italic tracking-tight">ECE <span class="text-blue-500 italic underline">Dashboard</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div onclick="openSubject('IOT')" class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-blue-500 cursor-pointer transition-all hover:bg-gray-800/50 shadow-xl">
+                        <i class="fas fa-wifi text-3xl text-blue-400 mb-4"></i>
+                        <h4 class="text-xl font-bold italic">IOT</h4>
+                        <p class="text-[10px] text-gray-500 uppercase font-black">5 Units Ready</p>
+                    </div>
+                    <div onclick="openSubject('DE')" class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-green-500 cursor-pointer transition-all hover:bg-gray-800/50 shadow-xl">
+                        <i class="fas fa-project-diagram text-3xl text-green-400 mb-4"></i>
+                        <h4 class="text-xl font-bold italic">DE</h4>
+                        <p class="text-[10px] text-gray-500 uppercase font-black">5 Units Ready</p>
+                    </div>
+                    <div onclick="openSubject('PCIC')" class="bg-gray-900 p-6 rounded-2xl border border-gray-800 hover:border-purple-500 cursor-pointer transition-all hover:bg-gray-800/50 shadow-xl">
+                        <i class="fas fa-broadcast-tower text-3xl text-purple-400 mb-4"></i>
+                        <h4 class="text-xl font-bold font-serif italic italic underline">PC & IC</h4>
+                        <p class="text-[10px] text-gray-500 uppercase font-black">5 Units Ready</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ece-materials" class="tab-content hidden">
+                <h2 class="text-3xl font-black mb-8 italic underline italic">Semesters / Library</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-black italic">
+                    <div class="bg-gray-900 p-12 rounded-2xl border border-gray-800 opacity-20 text-center">3-1 SEM</div>
+                    <div onclick="showTab('sem-3-2-content')" class="bg-blue-900/20 p-12 rounded-2xl border-2 border-blue-500 text-center cursor-pointer hover:bg-blue-900/30 transition shadow-lg shadow-blue-500/20">3-2 SEM</div>
+                    <div class="bg-gray-900 p-12 rounded-2xl border border-gray-800 opacity-20 text-center">4-1 SEM</div>
+                </div>
+            </div>
+
+            <div id="sem-3-2-content" class="tab-content hidden">
+                <button onclick="showTab('ece-materials')" class="text-blue-400 mb-4 font-bold flex items-center"><i class="fas fa-arrow-left mr-2"></i>Back</button>
+                <h2 class="text-3xl font-black mb-8 italic underline">3-2 SEM <span class="text-blue-500 italic uppercase">Materials</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div onclick="openSubject('IOT')" class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-blue-500 cursor-pointer font-bold italic shadow-lg">IoT Smart Notes</div>
+                    <div onclick="openSubject('DE')" class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-green-500 cursor-pointer font-bold italic shadow-lg">DE Smart Notes</div>
+                    <div onclick="openSubject('PCIC')" class="bg-gray-900 p-6 rounded-xl border border-gray-800 hover:border-purple-500 cursor-pointer font-bold italic shadow-lg">PC & IC Smart Notes</div>
+                </div>
+            </div>
+
+            <div id="subject-detail" class="tab-content hidden">
+                <button onclick="showTab('dashboard')" class="text-blue-400 mb-4 font-bold italic flex items-center"><i class="fas fa-arrow-left mr-2"></i>Dashboard</button>
+                <h2 id="subject-title" class="text-4xl font-black mb-8 italic text-blue-500 italic underline uppercase">Subject Name</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div id="unit-list" class="lg:col-span-2 space-y-3 font-bold italic"></div>
+                    <div class="bg-black border border-blue-500/30 p-6 rounded-3xl shadow-2xl h-fit">
+                        <h4 class="text-yellow-400 font-black mb-4 italic underline uppercase tracking-tighter text-xs flex items-center gap-2"><i class="fas fa-wand-magic-sparkles"></i> AI Hub Analysis</h4>
+                        <div id="ai-text" class="text-sm text-gray-400 leading-relaxed italic border-l-2 border-blue-900 pl-4 py-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="lab-records" class="tab-content hidden">
+                <h2 class="text-3xl font-black mb-8 italic underline italic">3-2 SEM <span class="text-blue-500">Lab Repository</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 font-black italic">
+                    <div class="bg-gray-900 p-8 rounded-3xl border-l-8 border-blue-600 shadow-xl">
+                        <h4 class="text-xl font-black mb-4 italic italic">IoT & Microprocessors Lab</h4>
+                        <ul class="space-y-4 text-xs text-gray-400">
+                            <li class="flex justify-between border-b border-gray-800 pb-2 italic">Experiment 1: LED Blink <i class="fas fa-check text-blue-500"></i></li>
+                            <li class="flex justify-between border-b border-gray-800 pb-2 italic text-white">Experiment 2: Sensor Interface <i class="fas fa-check text-blue-500"></i></li>
+                            <li class="text-blue-400 underline cursor-pointer pt-2 uppercase text-[9px] tracking-widest">Access Digital Manual</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-900 p-8 rounded-3xl border-l-8 border-green-600 shadow-xl">
+                        <h4 class="text-xl font-black mb-4 italic italic">Digital Electronics Lab</h4>
+                        <ul class="space-y-4 text-xs text-gray-400">
+                            <li class="flex justify-between border-b border-gray-800 pb-2 italic text-white">Experiment 1: Logic Gates <i class="fas fa-check text-green-500"></i></li>
+                            <li class="flex justify-between border-b border-gray-800 pb-2 italic">Experiment 2: Mux/Demux <i class="fas fa-check text-green-500"></i></li>
+                            <li class="text-green-400 underline cursor-pointer pt-2 uppercase text-[9px] tracking-widest">Access Digital Manual</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // LOGIN LOGIC
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('login-error');
+
+            if (user === '1234' && pass === '1234') {
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                error.classList.add('hidden');
+            } else {
+                error.classList.remove('hidden');
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+            }
+        }
+
+        function logout() {
+            location.reload();
+        }
+
+        // NAVIGATION LOGIC
+        function showTab(tabId) {
+            const tabs = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabs.length; i++) {
+                tabs[i].classList.add('hidden');
+            }
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        // SUBJECT DATA
+        const subjectData = {
+            'IOT': {
+                title: 'Internet of Things (IOT)',
+                ai: 'IoT focused on M2M comms. Study MQTT, CoAP. Unit 2 (Sensors) & Unit 3 (Connectivity) are high priority for exams.',
+                units: ['Unit 1: Fundamentals', 'Unit 2: Hardware & Sensing', 'Unit 3: Networking Protocols', 'Unit 4: Data Analytics', 'Unit 5: IIoT Applications']
+            },
+            'DE': {
+                title: 'Digital Electronics (DE)',
+                ai: 'Focus on K-Maps and Flip-flops. Master-Slave JK and Sequential Counters are core questions for external.',
+                units: ['Unit 1: Number Systems', 'Unit 2: K-Maps & Logic', 'Unit 3: Combinational Logic', 'Unit 4: Sequential Logic', 'Unit 5: Logic Families']
+            },
+            'PCIC': {
+                title: 'Process Control & IC (PC&IC)',
+                ai: 'Master IC 741 (Op-Amp) and IC 555. Timer circuits are repeated topics. Master Unit 4 applications.',
+                units: ['Unit 1: Control Systems', 'Unit 2: Controller Electronics', 'Unit 3: IC Principles', 'Unit 4: Op-Amp Applications', 'Unit 5: Timers & Converters']
+            }
+        };
+
+        function openSubject(id) {
+            const data = subjectData[id];
+            document.getElementById('subject-title').innerText = data.title;
+            document.getElementById('ai-text').innerText = data.ai;
+            
+            const list = document.getElementById('unit-list');
+            list.innerHTML = '';
+            data.units.forEach(unit => {
+                list.innerHTML += `
+                    <div class="bg-gray-900 p-5 rounded-2xl border-l-4 border-blue-600 flex justify-between items-center hover:bg-gray-800 transition-all shadow-lg group">
+                        <span class="group-hover:text-blue-400 transition-colors">${unit}</span>
+                        <button class="bg-blue-600 px-4 py-2 rounded-xl text-[10px] uppercase font-black italic shadow-lg shadow-blue-900/20">Open PDF</button>
+                    </div>`;
+            });
+            showTab('subject-detail');
+        }
+
+        function toggleProfile() {
+            document.getElementById('profile-modal').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
